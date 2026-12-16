@@ -15,6 +15,8 @@ BLEND = [
 
 def build():
     fragrance = round(WAX_G * LOAD, 1)
+    assert WAX_G > 0 and 0 < LOAD < 0.2, (WAX_G, LOAD)
+    assert all(g > 0 for _, g in BLEND), BLEND
     assert abs(sum(g for _, g in BLEND) - fragrance) < 1e-9
     total = WAX_G + fragrance
     lines = [
